@@ -1,0 +1,28 @@
+services:
+  ai_pay_beta:
+    build:
+      context: .
+
+    environment:
+      - DATA_DIR=/var/www/payin/data_beta
+      - MCH_USERNAME=Beta123
+      - MCH_PASSWORD=Beta123@
+    env_file:
+      - .env.common
+
+    ports:
+      - "4501:3000"
+
+  ai_pay_delta:
+    build:
+      context: .
+
+    environment:
+      - DATA_DIR=/var/www/payin/data_delta
+      - MCH_USERNAME=Delta123
+      - MCH_PASSWORD=Delta123@
+    env_file:
+      - .env.common
+
+    ports:
+      - "4502:3000"
